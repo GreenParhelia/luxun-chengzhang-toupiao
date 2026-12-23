@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鲁迅成长故事 · 投屏</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #0a0c10;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      overflow: hidden;
+      color: #f5f5f0;
+    }
+    #deck {
+      width: 100vw; height: 100vh;
+      position: relative;
+    }
+    .slide {
+      position: absolute; inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+    .bg {
+      position: absolute; inset: -4%;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1);
+      transition: transform 12s linear;
+    }
+    .slide.active .bg { transform: scale(1.08); }
+    .bg.dark-fallback {
+      background: linear-gradient(160deg, #12141a 0%, #1a1c24 50%, #0d0f14 100%);
+    }
+    .veil {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .veil.act1 { background: linear-gradient(to top, rgba(8,8,12,0.92) 0%, rgba(8,8,12,0.35) 45%, rgba(20,15,10,0.5) 100%); }
+    .veil.act2 { background: linear-gradient(to top, rgba(5,12,28,0.88) 0%, rgba(5,20,40,0.25) 50%, rgba(0,0,0,0.15) 100%); }
+    .veil.act3 { background: linear-gradient(to top, rgba(28,24,14,0.92) 0%, rgba(40,32,18,0.4) 55%, rgba(0,0,0,0.35) 100%); }
+    .veil.epilogue { background: linear-gradient(to top, rgba(6,14,32,0.85) 0%, rgba(8,20,48,0.3) 60%, transparent 100%); }
+    .veil.cover { background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 60%, transparent 100%); }
+
+    .moon-glow {
+      position: absolute;
+      width: 28vmin; height: 28vmin;
+      top: 8%; right: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,220,120,0.45) 0%, rgba(255,200,80,0.12) 40%, transparent 70%);
+      animation: moonPulse 4s ease-in-out infinite;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .slide.active.act2 .moon-glow { opacity: 1; }
+
+  @keyframes moonPulse {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+
+    .contrast-flash {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(180,220,255,0.25) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 55%, rgba(120,50,50,0.35) 0%, transparent 45%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .slide.active.lao-ye .contrast-flash { opacity: 1; }
+
+    .content {
+      position: absolute;
+      left: 5%; right: 5%;
+      bottom: 6%;
+      max-width: 90%;
+      z-index: 2;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.9);
+    }
+    .content.center {
+      bottom: auto; top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.35em;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 600;
+      margin-bottom: 0.25em;
+    }
+    .sub {
+      font-size: clamp(1.2rem, 2.5vw, 1.85rem);
+      color: #d0d0c8;
+      margin-bottom: 0.4em;
+    }
+    .narr {
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      line-height: 1.55;
+      color: #f0e6b8;
+      max-width: 52em;
+    }
+    .luxun { color: #6ba3d4; }
+    .runtu { color: #c46b6b; }
+    .lao-ye-quote {
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      color: #e88888;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    #hint {
+      position: fixed;
+      bottom: 1rem; right: 1.2rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      z-index: 99;
+    }
+    #page {
+      position: fixed;
+      top: 1rem; right: 1.2rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.4);
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div id="deck"></div>
+  <div id="page"></div>
+  <div id="hint">点击右侧下一页 · 左侧上一页 · 也可左右键翻页</div>
+
+  <script>
+    const slides = [
+      { img: "images/01-title.jpg", cls: "cover", center: true,
+        html: `<h1 class="luxun">鲁迅成长故事</h1><p class="sub">舞台剧投屏</p>` },
+      { img: "images/02-act1-street.jpg", cls: "act1",
+        html: `<h2 class="luxun">第一幕</h2><p class="sub">当铺与药铺之间</p><p class="narr">清光绪年间 · 绍兴周家老台门</p>` },
+      { img: "images/03-counter.jpg", cls: "act1",
+        html: `<h2>高高的柜台</h2><p class="narr">「这柜台……怎么总比我高出一头。」</p>` },
+      { img: "images/04-father-illness.jpg", cls: "act1",
+        html: `<h2>父亲的病</h2><p class="narr">蟋蟀要原配的，甘蔗须经霜三年——药引寻来，父亲的喘却一日重似一日。</p>` },
+      { img: "images/05-father-death.jpg", cls: "act1",
+        html: `<h2>药与当之间</h2><p class="narr">父亲的病，终究没能挽回。</p>` },
+      { img: "images/06-moon-runtu.jpg", cls: "act2", moon: true,
+        html: `<h2 class="runtu">第二幕 · 月夜刺猹</h2><p class="narr">深蓝的天，金黄的圆月 · 少年闰土，银项圈，钢叉</p>` },
+      { img: "images/07-seaside.jpg", cls: "act2", moon: true,
+        html: `<h2>海边的稀奇事</h2><p class="narr">捕鸟、贝壳、跳鱼——闰土心里装着我没见过的大世界。</p>` },
+      { img: "images/08-parting.jpg", cls: "act2",
+        html: `<h2>明年再来</h2><p class="narr">「我一定来！」——此后，我再也没有见过他。</p>` },
+      { img: "images/09-act3-return.jpg", cls: "act3",
+        html: `<h2 class="luxun">第三幕 · 老爷……</h2><p class="narr">二十余年后的冬日 · 回乡变卖老屋</p>` },
+      { img: "images/10-yang-ersao.jpg", cls: "act3",
+        html: `<h2>豆腐西施</h2><p class="narr">贵人眼高——杨二嫂，熟悉与陌生。</p>` },
+      { img: "images/11-runtu-changed.jpg", cls: "act3 lao-ye", contrast: true,
+        html: `<h2>闰土哥</h2><p class="lao-ye-quote runtu">「老爷！……」</p><p class="narr">我们之间隔了一层可悲的厚障壁了。</p>` },
+      { img: "images/12-hardship.jpg", cls: "act3",
+        html: `<h2>木偶人</h2><p class="narr">多子，饥荒，苛税，兵，匪，官，绅……</p>` },
+      { img: "images/13-honger-shuisheng.jpg", cls: "act3",
+        html: `<h2>宏儿与水生</h2><p class="narr">一样的年纪，一样的月亮，一样的「我一定来！」</p>` },
+      { img: "images/14-road-moon.jpg", cls: "epilogue", moon: true,
+        html: `<h2 class="luxun">尾声</h2><p class="narr">希望是本无所谓有，无所谓无的。地上本没有路，走的人多了，也便成了路。</p>` },
+    ];
+
+    const deck = document.getElementById("deck");
+    const pageEl = document.getElementById("page");
+    let idx = 0;
+
+    function bgStyle(url) {
+      return `background-image: url('${url}')`;
+    }
+
+    slides.forEach((s, i) => {
+      const el = document.createElement("section");
+      el.className = `slide ${s.cls}${i === 0 ? " active" : ""}`;
+      el.innerHTML = `
+        <div class="bg" style="${bgStyle(s.img)}"></div>
+        ${s.moon ? '<div class="moon-glow"></div>' : ""}
+        ${s.contrast ? '<div class="contrast-flash"></div>' : ""}
+        <div class="veil ${s.cls.split(" ")[0]}"></div>
+        <div class="content${s.center ? " center" : ""}">${s.html}</div>
+      `;
+      const bg = el.querySelector(".bg");
+      const probe = new Image();
+      probe.onerror = () => bg.classList.add("dark-fallback");
+      probe.src = s.img;
+      deck.appendChild(el);
+    });
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      document.querySelectorAll(".slide").forEach((s, i) => s.classList.toggle("active", i === idx));
+      pageEl.textContent = `${idx + 1} / ${slides.length}`;
+      document.querySelectorAll(".slide").forEach((s, i) => {
+        const bg = s.querySelector(".bg");
+        if (i === idx) bg.style.transform = "scale(1.08)";
+        else bg.style.transform = "scale(1)";
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+        e.preventDefault();
+        show(idx + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") show(idx - 1);
+      else if (e.key === "f" || e.key === "F") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      } else if (e.key === "Home") show(0);
+      else if (e.key === "End") show(slides.length - 1);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.clientX < window.innerWidth * 0.28) show(idx - 1);
+      else show(idx + 1);
+    });
+
+    let touchX = null;
+    document.addEventListener("touchstart", (e) => {
+      touchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (touchX == null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 40) return;
+      if (dx < 0) show(idx + 1);
+      else show(idx - 1);
+    }, { passive: true });
+
+    show(0);
+  </script>
+</body>
+</html>
