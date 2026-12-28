@@ -139,38 +139,58 @@
 <body>
   <div id="deck"></div>
   <div id="page"></div>
-  <div id="hint">点击右侧下一页 · 左侧上一页 · 也可左右键翻页</div>
+  <div id="hint">← → 翻页 · 空格下一页 · F 全屏</div>
 
   <script>
-    const slides = [
-      { img: "images/01-title.jpg?v=20261224", cls: "cover", center: true,
+        const slides = [
+      { img: "images/01-title.jpg", cls: "cover", center: true,
         html: `<h1 class="luxun">鲁迅成长故事</h1><p class="sub">舞台剧投屏</p>` },
-      { img: "images/02-act1-street.jpg?v=20261224", cls: "act1",
-        html: `<h2 class="luxun">第一幕</h2><p class="sub">当铺与药铺之间</p><p class="narr">清光绪年间 · 绍兴周家老台门</p>` },
-      { img: "images/03-counter.jpg?v=20261224", cls: "act1",
+      { img: "images/02-act1-street.jpg", cls: "act1",
+        html: `<h2>第一幕</h2><p class="sub">当铺与药铺之间</p><p class="narr">清光绪年间 · 绍兴周家老台门</p>` },
+      { img: "images/portrait-shuren-youth.jpg", cls: "act1",
+        html: `<h2>少年迅哥儿</h2><p class="narr">十二岁树人，在变故中学会柜台的高度</p>` },
+      { img: "images/portrait-mother.jpg", cls: "act1",
+        html: `<h2>母亲鲁氏</h2><p class="narr">便是砸锅卖铁，也照方子抓药</p>` },
+      { img: "images/03-counter.jpg", cls: "act1",
         html: `<h2>高高的柜台</h2><p class="narr">「这柜台……怎么总比我高出一头。」</p>` },
-      { img: "images/04-father-illness.jpg?v=20261224", cls: "act1",
-        html: `<h2>父亲的病</h2><p class="narr">蟋蟀要原配的，甘蔗须经霜三年——药引寻来，父亲的喘却一日重似一日。</p>` },
-      { img: "images/05-father-death.jpg?v=20261224", cls: "act1",
+      { img: "images/04-father-illness.jpg", cls: "act1",
+        html: `<h2>父亲的病</h2><p class="narr">蟋蟀要原配的，甘蔗须经霜三年——父亲的喘一日重似一日</p>` },
+      { img: "images/05-father-death.jpg", cls: "act1",
         html: `<h2>药与当之间</h2><p class="narr">父亲的病，终究没能挽回。</p>` },
-      { img: "images/06-moon-runtu.jpg?v=20261224", cls: "act2", moon: true,
-        html: `<h2 class="runtu">第二幕 · 月夜刺猹</h2><p class="narr">深蓝的天，金黄的圆月 · 少年闰土，银项圈，钢叉</p>` },
-      { img: "images/07-seaside.jpg?v=20261224", cls: "act2", moon: true,
-        html: `<h2>海边的稀奇事</h2><p class="narr">捕鸟、贝壳、跳鱼——闰土心里装着我没见过的大世界。</p>` },
-      { img: "images/08-parting.jpg?v=20261224", cls: "act2",
+      { img: "images/06-moon-runtu.jpg", cls: "act2", moon: true,
+        html: `<h2>第二幕</h2><p class="sub">月夜刺猹</p><p class="narr">深蓝的天，金黄的圆月</p>` },
+      { img: "images/portrait-runtu-youth.jpg", cls: "act2", moon: true,
+        html: `<h2 class="runtu">少年闰土</h2><p class="narr">银项圈，捏钢叉，心里有无穷无尽的稀奇事</p>` },
+      { img: "images/07-seaside.jpg", cls: "act2", moon: true,
+        html: `<h2>海边的稀奇事</h2><p class="narr">捕鸟、贝壳、跳鱼——闰土心里装着我没见过的大世界</p>` },
+      { img: "images/15-four-skies.jpg", cls: "act2", moon: true,
+        html: `<h2>故乡原句</h2><p class="narr">他们都和我一样，只看见院子里高墙上的四角的天空。</p>` },
+      { img: "images/08-parting.jpg", cls: "act2",
         html: `<h2>明年再来</h2><p class="narr">「我一定来！」——此后，我再也没有见过他。</p>` },
-      { img: "images/09-act3-return.jpg?v=20261224", cls: "act3",
-        html: `<h2 class="luxun">第三幕 · 老爷……</h2><p class="narr">二十余年后的冬日 · 回乡变卖老屋</p>` },
-      { img: "images/10-yang-ersao.jpg?v=20261224", cls: "act3",
-        html: `<h2>豆腐西施</h2><p class="narr">贵人眼高——杨二嫂，熟悉与陌生。</p>` },
-      { img: "images/11-runtu-changed.jpg?v=20261224", cls: "act3 lao-ye", contrast: true,
-        html: `<h2>闰土哥</h2><p class="lao-ye-quote runtu">「老爷！……」</p><p class="narr">我们之间隔了一层可悲的厚障壁了。</p>` },
-      { img: "images/12-hardship.jpg?v=20261224", cls: "act3",
+      { img: "images/09-act3-return.jpg", cls: "act3",
+        html: `<h2>第三幕</h2><p class="sub">老爷……</p><p class="narr">二十余年后的冬日 · 回乡变卖老屋</p>` },
+      { img: "images/portrait-luxun-adult.jpg", cls: "act3",
+        html: `<h2 class="luxun">中年鲁迅</h2><p class="narr">望着陈旧堂屋，默然无言</p>` },
+      { img: "images/portrait-yang-ersao.jpg", cls: "act3",
+        html: `<h2>杨二嫂</h2><p class="sub">豆腐西施</p><p class="narr">约五十岁，细脚伶仃圆规式站姿</p>` },
+      { img: "images/10-yang-ersao.jpg", cls: "act3",
+        html: `<h2>豆腐西施</h2><p class="narr">贵人眼高——熟悉与陌生</p>` },
+      { img: "images/portrait-runtu-adult.jpg", cls: "act3",
+        html: `<h2>中年闰土</h2><p class="narr">破毡帽，手如松树皮，神情恭敬而辛酸</p>` },
+      { img: "images/11-runtu-changed.jpg", cls: "act3 lao-ye", contrast: true,
+        html: `<h2>闰土哥</h2><p class="lao-ye-quote runtu">「老爷！……」</p><p class="narr">可悲的厚障壁</p>` },
+      { img: "images/12-hardship.jpg", cls: "act3",
         html: `<h2>木偶人</h2><p class="narr">多子，饥荒，苛税，兵，匪，官，绅……</p>` },
-      { img: "images/13-honger-shuisheng.jpg?v=20261224", cls: "act3",
-        html: `<h2>宏儿与水生</h2><p class="narr">一样的年纪，一样的月亮，一样的「我一定来！」</p>` },
-      { img: "images/14-road-moon.jpg?v=20261224", cls: "epilogue", moon: true,
-        html: `<h2 class="luxun">尾声</h2><p class="narr">希望是本无所谓有，无所谓无的。地上本没有路，走的人多了，也便成了路。</p>` },
+      { img: "images/portrait-honger.jpg", cls: "act3",
+        html: `<h2>宏儿</h2><p class="narr">粗布衣衫，布鞋，孩童目光清亮</p>` },
+      { img: "images/portrait-shuisheng.jpg", cls: "act3",
+        html: `<h2>水生</h2><p class="narr">海滨娃，旧时短衫，布鞋，怯生生</p>` },
+      { img: "images/portrait-girl5.jpg", cls: "act3",
+        html: `<h2>邻家女孩</h2><p class="narr">五岁妆扮，中国传统童装</p>` },
+      { img: "images/13-honger-shuisheng.jpg", cls: "act3",
+        html: `<h2>宏儿与水生</h2><p class="narr">一样的月亮，一样的「我一定来！」</p>` },
+      { img: "images/14-road-moon.jpg", cls: "epilogue", moon: true,
+        html: `<h2>尾声</h2><p class="narr">希望是本无所谓有，无所谓无的。地上本没有路，走的人多了，也便成了路。</p>` },
     ];
 
     const deck = document.getElementById("deck");
@@ -220,24 +240,6 @@
       } else if (e.key === "Home") show(0);
       else if (e.key === "End") show(slides.length - 1);
     });
-
-    document.addEventListener("click", (e) => {
-      if (e.clientX < window.innerWidth * 0.28) show(idx - 1);
-      else show(idx + 1);
-    });
-
-    let touchX = null;
-    document.addEventListener("touchstart", (e) => {
-      touchX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    document.addEventListener("touchend", (e) => {
-      if (touchX == null) return;
-      const dx = e.changedTouches[0].clientX - touchX;
-      touchX = null;
-      if (Math.abs(dx) < 40) return;
-      if (dx < 0) show(idx + 1);
-      else show(idx - 1);
-    }, { passive: true });
 
     show(0);
   </script>
