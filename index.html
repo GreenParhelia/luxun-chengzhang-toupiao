@@ -199,7 +199,7 @@
       const src = slides[i] && slides[i].audio;
       if (!src) return;
       const a = new Audio(src);
-      a.volume = 0.22;
+      a.volume = 0.78;
       slideAudio = a;
       a.play().catch(() => {});
       audioStopTimer = setTimeout(() => {
