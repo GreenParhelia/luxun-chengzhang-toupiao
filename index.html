@@ -192,33 +192,33 @@
     <button type="button" id="audio-vol-up" class="vol-step" title="提高音量">+</button>
     <span id="audio-page-hint"></span>
   </div>
-  <div id="hint">← → 翻页 · 空格下一页 · F 全屏 · P 开始/暂停 · 轻背景音衬托演员</div>
+  <div id="hint">← → 翻页 · F 全屏 · 循环播放 · 按 P 暂停/继续 · 背景音轻衬托演员</div>
 
   <script>
-                                            const slides = [
+                                                const slides = [
       { img: "images/01-title.jpg", cls: "cover", center: true,
         html: `<h1 class="luxun">鲁迅成长故事</h1><p class="sub">舞台剧投屏</p>` },
-      { img: "images/02-act1-street.jpg", audio: "audio/02-act1-street.mp3?v=20261230v8", cls: "act1", audioVol: 0.28,
+      { img: "images/02-act1-street.jpg", audio: "audio/02-act1-street.mp3?v=20261230v9", cls: "act1", audioVol: 0.28,
         html: `<h2>第一幕</h2><p class="sub">当铺与药铺之间</p><p class="narr">清光绪年间 · 绍兴周家老台门</p>` },
-      { img: "images/03-counter.jpg", audio: "audio/03-counter.mp3?v=20261230v8", cls: "act1", audioVol: 0.28,
+      { img: "images/03-counter.jpg", audio: "audio/03-counter.mp3?v=20261230v9", cls: "act1", audioVol: 0.28,
         html: `<h2>第一场</h2><p class="sub">高高的柜台</p><p class="narr">「这柜台……怎么总比我高出一头。」</p>` },
-      { img: "images/04-father-illness.jpg", audio: "audio/04-father-illness.mp3?v=20261230v8", cls: "act1", audioVol: 0.28,
+      { img: "images/04-father-illness.jpg", audio: "audio/04-father-illness.mp3?v=20261230v9", cls: "act1", audioVol: 0.28,
         html: `<h2>第二场</h2><p class="sub">父亲的病</p><p class="narr">蟋蟀要原配的，甘蔗须经霜三年——父亲的喘一日重似一日</p>` },
-      { img: "images/06-moon-runtu.jpg", audio: "audio/06-moon-runtu.mp3?v=20261230v8", cls: "act2", moon: true, audioVol: 0.28,
+      { img: "images/06-moon-runtu.jpg", audio: "audio/06-moon-runtu.mp3?v=20261230v9", cls: "act2", moon: true, audioVol: 0.28,
         html: `<h2>第二幕</h2><p class="sub">月夜刺猹</p><p class="narr">第一场 · 银项圈与钢叉</p>` },
-      { img: "images/08-parting.jpg", audio: "audio/08-parting.mp3?v=20261230v8", cls: "act2", audioVol: 0.28,
+      { img: "images/08-parting.jpg", audio: "audio/08-parting.mp3?v=20261230v9", cls: "act2", audioVol: 0.28,
         html: `<h2>第二场</h2><p class="sub">分离</p><p class="narr">「我一定来！」——此后，我再也没有见过他。</p>` },
       { img: "images/09-act3-return.jpg", cls: "act3",
         html: `<h2>第三幕</h2><p class="sub">老爷……</p><p class="narr">第一场 · 归来</p>` },
-      { img: "images/10-yang-ersao.jpg", audio: "audio/10-yang-ersao.mp3?v=20261230v8", cls: "act3", audioVol: 0.28,
+      { img: "images/10-yang-ersao.jpg", audio: "audio/10-yang-ersao.mp3?v=20261230v9", cls: "act3", audioVol: 0.28,
         html: `<h2>第二场</h2><p class="sub">豆腐西施</p><p class="narr">贵人眼高——熟悉与陌生</p>` },
-      { img: "images/11-runtu-changed.jpg", audio: "audio/11-runtu-changed.mp3?v=20261230v8", cls: "act3 lao-ye", contrast: true, audioVol: 0.28,
+      { img: "images/11-runtu-changed.jpg", audio: "audio/11-runtu-changed.mp3?v=20261230v9", cls: "act3 lao-ye", contrast: true, audioVol: 0.28,
         html: `<h2>第三场</h2><p class="sub">寒暄</p><p class="lao-ye-quote runtu">「老爷！……」</p><p class="narr">可悲的厚障壁</p>` },
       { img: "images/12-hardship.jpg", cls: "act3",
         html: `<h2>第四场</h2><p class="sub">木偶人</p><p class="narr">多子，饥荒，苛税，兵，匪，官，绅……</p>` },
-      { img: "images/13-honger-shuisheng.jpg", audio: "audio/13-honger-shuisheng.mp3?v=20261230v8", cls: "act3", audioVol: 0.28,
+      { img: "images/13-honger-shuisheng.jpg", audio: "audio/13-honger-shuisheng.mp3?v=20261230v9", cls: "act3", audioVol: 0.28,
         html: `<h2>第五场</h2><p class="sub">宏儿与水生</p><p class="narr">一样的月亮，一样的「我一定来！」</p>` },
-      { img: "images/14-road-moon.jpg", audio: "audio/14-road-moon.mp3?v=20261230v8", cls: "epilogue", moon: true, audioFull: true, audioVol: 0.85,
+      { img: "images/14-road-moon.jpg", audio: "audio/14-road-moon.mp3?v=20261230v9", cls: "epilogue", moon: true, audioFull: true, audioVol: 0.85,
         html: `<h2>尾声</h2><p class="sub">地上的路</p><p class="narr">希望是本无所谓有，无所谓无的。地上本没有路，走的人多了，也便成了路。</p>` },
     ];
 
@@ -228,19 +228,12 @@
     let audioUnlocked = false;
     let slideAudio = null;
     let audioSlideIdx = -1;
-    let audioFadeTimer = null;
-    let audioStopTimer = null;
     let volumeScale = 1;
     const btnPlay = document.getElementById("audio-play");
     const btnVolDown = document.getElementById("audio-vol-down");
     const btnVolUp = document.getElementById("audio-vol-up");
     const volPctEl = document.getElementById("audio-vol-pct");
     const audioPageHint = document.getElementById("audio-page-hint");
-
-    function clearAudioTimers() {
-      if (audioFadeTimer) { clearInterval(audioFadeTimer); audioFadeTimer = null; }
-      if (audioStopTimer) { clearTimeout(audioStopTimer); audioStopTimer = null; }
-    }
 
     function slideBaseVolume(slide) {
       return slide && slide.audioVol != null ? slide.audioVol : 0.28;
@@ -254,14 +247,15 @@
       const slide = slides[idx];
       const hasAud = !!(slide && slide.audio);
       btnPlay.disabled = !hasAud;
-      audioPageHint.textContent = hasAud ? "" : "本页无音频";
+      if (!hasAud) audioPageHint.textContent = "本页无音频";
+      else if (slide.audioFull) audioPageHint.textContent = "原声独白 · 按 P 暂停/继续";
+      else audioPageHint.textContent = "循环播放 · 按 P 暂停/继续";
       const playing = slideAudio && audioSlideIdx === idx && !slideAudio.paused && !slideAudio.ended;
       btnPlay.textContent = playing ? "⏸ 暂停" : "▶ 开始";
       volPctEl.textContent = `${Math.round(effectiveVolume(slide) * 100)}%`;
     }
 
     function teardownAudio() {
-      clearAudioTimers();
       if (slideAudio) {
         slideAudio.onended = null;
         slideAudio.pause();
@@ -271,24 +265,11 @@
       audioSlideIdx = -1;
     }
 
-    function attachAmbientFade(a, slide, vol0) {
+    function bindAudioPlayback(a, slide) {
+      a.loop = !slide.audioFull;
       if (slide.audioFull) {
         a.onended = () => { teardownAudio(); updateAudioBar(); };
-        return;
       }
-      audioStopTimer = setTimeout(() => {
-        const start = Date.now();
-        const fadeMs = 1500;
-        audioFadeTimer = setInterval(() => {
-          const t = Date.now() - start;
-          if (t >= fadeMs || !slideAudio || slideAudio !== a) {
-            teardownAudio();
-            updateAudioBar();
-            return;
-          }
-          a.volume = vol0 * (1 - t / fadeMs);
-        }, 60);
-      }, 8500);
     }
 
     function startSlideAudio(i) {
@@ -303,8 +284,8 @@
       a.volume = vol0;
       slideAudio = a;
       audioSlideIdx = i;
+      bindAudioPlayback(a, slide);
       a.play().catch(() => {});
-      attachAmbientFade(a, slide, vol0);
       updateAudioBar();
     }
 
@@ -320,9 +301,8 @@
       if (slideAudio && audioSlideIdx === idx) {
         if (slideAudio.ended) slideAudio.currentTime = 0;
         slideAudio.volume = effectiveVolume(slide);
-        clearAudioTimers();
+        bindAudioPlayback(slideAudio, slide);
         slideAudio.play().catch(() => {});
-        attachAmbientFade(slideAudio, slide, slideAudio.volume);
         updateAudioBar();
         return;
       }
